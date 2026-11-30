@@ -84,3 +84,20 @@ select{font:inherit;padding:10px;border:1px solid var(--line);border-radius:10px
 
 h1,h2,h3,h4,h5{font-weight:500}h1{font-size:1.7rem;letter-spacing:0}.hero p{color:#5d6a72;font-weight:300;font-size:1.05rem}button,input,select,textarea{font-family:inherit}.cp,.sz,.en{font-weight:300}.price{font-weight:600}
 .reqbar{background:#f1ede2;color:#3b3a33;font-weight:500;line-height:1.5}
+
+:root{--gold:#b08d4f}
+.offerbar{background:#15332f;color:#f3e7c9;font-weight:500;letter-spacing:.2px}
+.top{background:#fbf8f1;border-bottom:1px solid var(--gold)}
+.hero{background:linear-gradient(180deg,#fbf8f1,#fff)}
+.cathero h1,.storehero h1{letter-spacing:1px}
+.cathero h1::after,.storehero h1::after{content:"";display:block;width:56px;height:1px;background:var(--gold);margin:12px auto 0}
+.perks{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:6px 18px 0;text-align:center}
+@media(min-width:800px){.perks{grid-template-columns:repeat(4,1fr)}}
+.perks div{border:1px solid #e8dfc8;background:#fbf8f1;border-radius:10px;padding:8px 6px;font-size:.85rem;color:#4a463a}
+body.pre .perks{display:none}
+.card{border-color:#e8dfc8;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(31,107,98,.12)}
+.ph{background:linear-gradient(160deg,#15332f,#1f6b62)!important;color:#e9d9ad!important;border:0!important;text-align:center;font-size:.8rem;letter-spacing:1px;direction:ltr;padding:10px}
+.tag{color:var(--gold);border-color:var(--gold)}
+.price{color:#15332f}
+.offer{color:var(--gold);font-weight:600;margin:6px 0;min-height:1.4em}
