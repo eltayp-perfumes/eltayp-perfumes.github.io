@@ -2,6 +2,7 @@
 const C=window.ELTAYP,$=s=>document.querySelector(s);
 let products=[],cur="ج.م",cart={};
 const KEY="eltayp_cart";
+const OFFER={tiers:[[3,150],[2,50]],freeShip:1500};
 try{cart=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
 const esc=t=>{const d=document.createElement("div");d.textContent=t;return d.innerHTML};
 function renderSocial(){
@@ -17,7 +18,7 @@ function renderProducts(){
   $("#catalog").hidden=!(live||cat);$("#steps").hidden=!live;$("#openCart").hidden=!live;
   const ig=(C.social&&C.social.instagram)||"#";
   if(cat||live){
-    $("#products").innerHTML=list.map(p=>`<div class="card">${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}">`:'<div class="ph"><span>ELTAYP</span></div>'}<span class="tag">مستوحى</span><h4>${esc(p.name)}</h4>${p.name_en?`<div class="en">${esc(p.name_en)}</div>`:""}${p.copy?`<p class="cp"><b>نفحات العطر الأصلي:</b> ${esc(p.copy)}</p>`:""}${p.note?`<p class="nt">${esc(p.note)}</p>`:""}<div class="sz">${esc(p.size||"")}</div>${p.price?`<div class="price">${p.price} ${cur} <small>سعر مبدئي</small></div>`:""}${live?`<button type="button" class="add" data-id="${esc(p.id)}">أضف للسلة</button>`:`<a class="ask" href="${esc(ig)}" target="_blank" rel="noopener">اسأل عن التوفر</a>`}</div>`).join("");
+    $("#products").innerHTML=list.map(p=>`<div class="card">${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}">`:`<div class="ph"><span>${esc(p.name_en||"ELTAYP")}</span></div>`}<span class="tag">مستوحى</span><h4>${esc(p.name)}</h4>${p.name_en?`<div class="en">${esc(p.name_en)}</div>`:""}${p.copy?`<p class="cp"><b>نفحات العطر الأصلي:</b> ${esc(p.copy)}</p>`:""}${p.note?`<p class="nt">${esc(p.note)}</p>`:""}<div class="sz">${esc(p.size||"")}</div>${p.price?`<div class="price">${p.price} ${cur} <small>سعر مبدئي</small></div>`:""}${live?`<button type="button" class="add" data-id="${esc(p.id)}">أضف للسلة</button>`:`<a class="ask" href="${esc(ig)}" target="_blank" rel="noopener">اسأل عن التوفر</a>`}</div>`).join("");
     document.querySelectorAll("#products .add").forEach(b=>b.onclick=()=>{cart[b.dataset.id]=(cart[b.dataset.id]||0)+1;renderCart();openDrawer()});
     return;
   }
@@ -27,12 +28,15 @@ function renderProducts(){
 const lines=()=>Object.keys(cart).map(id=>{const p=products.find(x=>x.id===id);return p?{id,name:p.name,price:p.price,qty:cart[id]}:null}).filter(Boolean);
 const sub=()=>lines().reduce((s,l)=>s+l.price*l.qty,0);
 const govFee=()=>{const g=($("#gov")||{}).value;const m=C.shipping||{};return g&&g in m?m[g]:undefined};
-const ship=()=>{const f=govFee();return typeof f==="number"?f:0};
-const total=()=>sub()+ship();
+const qty=()=>lines().reduce((s,l)=>s+l.qty,0);
+const disc=()=>{const q=qty();const t=OFFER.tiers.find(x=>q>=x[0]);return t?t[1]:0};
+const net=()=>sub()-disc();
+const ship=()=>{const f=govFee();if(typeof f!=="number")return 0;return net()>=OFFER.freeShip?0:f};
+const total=()=>net()+ship();
 function renderShip(){
   const f=govFee(),g=$("#gov").value,r=$("#shipRow");
-  r.textContent=!g?"اختار المحافظة عشان يظهر سعر الشحن.":typeof f==="number"?"الشحن التقديري لـ"+g+": "+f+" "+cur:"سعر الشحن لـ"+g+" هنأكده معاك.";
-  $("#sub2").textContent=sub();$("#total2").textContent=typeof f==="number"?total():"بعد تحديد الشحن";$("#total2").nextElementSibling.hidden=typeof f!=="number";
+  r.textContent=!g?"اختار المحافظة عشان يظهر سعر الشحن.":typeof f==="number"?(ship()===0&&f>0?"الشحن مجاني على طلبك":"الشحن التقديري لـ"+g+": "+f+" "+cur):"سعر الشحن لـ"+g+" هنأكده معاك.";
+  $("#sub2").textContent=net();$("#total2").textContent=typeof f==="number"?total():"بعد تحديد الشحن";$("#total2").nextElementSibling.hidden=typeof f!=="number";
 }
 function renderCart(){
   localStorage.setItem(KEY,JSON.stringify(cart));
@@ -40,7 +44,7 @@ function renderCart(){
   $("#count").textContent=L.reduce((s,l)=>s+l.qty,0);
   $("#cartEmpty").hidden=L.length>0;$("#toCheckout").disabled=!L.length||!C.ordersOpen;
   $("#cart").innerHTML=L.map(l=>`<li><span>${esc(l.name)}<br><small>${l.price} ${cur} · سعر مبدئي</small></span><span><button type="button" data-d="${esc(l.id)}">−</button> ${l.qty} <button type="button" data-u="${esc(l.id)}">+</button></span></li>`).join("");
-  $("#total").textContent=sub();if($("#gov"))renderShip();
+  $("#total").textContent=net();const on=$("#offerNote");if(on){const q=qty(),d=disc();on.textContent=!q?"":d?"تم خصم "+d+" "+cur+" من العرض":q===1?"ضيف عطر تاني وخد خصم ٥٠ ج.م":"ضيف عطر تالت وخد خصم ١٥٠ ج.م"}if($("#gov"))renderShip();
   document.querySelectorAll(".cur").forEach(e=>e.textContent=cur);
   document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const i=b.dataset.d;if(--cart[i]<=0)delete cart[i];renderCart()});
   document.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{cart[b.dataset.u]++;renderCart()});
@@ -72,7 +76,7 @@ async function submit(e){
   if(!C.supabaseUrl||!C.supabaseAnonKey)return msg("الطلب مش متفعّل لسه.","err");
   const b=$("#send");b.disabled=true;msg("بنبعت الطلب...");
   try{
-    const r=await fetch(C.supabaseUrl+"/rest/v1/web_orders",{method:"POST",headers:{apikey:C.supabaseAnonKey,Authorization:"Bearer "+C.supabaseAnonKey,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({customer_name:d.name.trim(),phone,city:d.city.trim(),address:d.address.trim()||"يتأكد مع العميل",notes:"[طلب مبدئي] "+d.notes.trim(),items:L,total:total()})});
+    const r=await fetch(C.supabaseUrl+"/rest/v1/web_orders",{method:"POST",headers:{apikey:C.supabaseAnonKey,Authorization:"Bearer "+C.supabaseAnonKey,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({customer_name:d.name.trim(),phone,city:d.city.trim(),address:d.address.trim()||"يتأكد مع العميل",notes:"[طلب مبدئي] "+(disc()?"[خصم العرض: "+disc()+"] ":"")+d.notes.trim(),items:L,total:total()})});
     if(!r.ok)throw new Error(r.status);
     cart={};renderCart();e.target.reset();show("done");
   }catch(x){msg("حصلت مشكلة وطلبك ماوصلش. جرّب تاني بعد شوية.","err")}
