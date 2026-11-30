@@ -18,7 +18,7 @@ function renderProducts(){
   $("#catalog").hidden=!(live||cat);$("#steps").hidden=!live;$("#openCart").hidden=!live;
   const ig=(C.social&&C.social.instagram)||"#";
   if(cat||live){
-    $("#products").innerHTML=list.map(p=>`<div class="card">${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}">`:`<div class="ph"><span>${esc(p.name_en||"ELTAYP")}</span></div>`}<span class="tag">مستوحى</span><h4>${esc(p.name)}</h4>${p.name_en?`<div class="en">${esc(p.name_en)}</div>`:""}${p.copy?`<p class="cp"><b>نفحات العطر الأصلي:</b> ${esc(p.copy)}</p>`:""}${p.note?`<p class="nt">${esc(p.note)}</p>`:""}<div class="sz">${esc(p.size||"")}</div>${p.price?`<div class="price">${p.price} ${cur} <small>سعر مبدئي</small></div>`:""}${live?`<button type="button" class="add" data-id="${esc(p.id)}">أضف للسلة</button>`:`<a class="ask" href="${esc(ig)}" target="_blank" rel="noopener">اسأل عن التوفر</a>`}</div>`).join("");
+    $("#products").innerHTML=list.map(p=>`<div class="card">${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}">`:`<div class="ph"><span>${"ELTAYP"}</span></div>`}<span class="tag">مستوحى</span><h4>${esc(p.name)}</h4>${p.name_en?`<div class="en">${esc(p.name_en)}</div>`:""}${p.copy?`<p class="cp"><b>نفحات العطر المرجعي:</b> ${esc(p.copy)}</p>`:""}${p.note?`<p class="nt">${esc(p.note)}</p>`:""}<div class="sz">${esc(p.size||"")}</div>${p.price?`<div class="price">${p.price} ${cur} <small>سعر مبدئي</small></div>`:""}${live?`<button type="button" class="add" data-id="${esc(p.id)}">أضف للسلة</button>`:`<a class="ask" href="${esc(ig)}" target="_blank" rel="noopener">اسأل عن التوفر</a>`}</div>`).join("");
     document.querySelectorAll("#products .add").forEach(b=>b.onclick=()=>{cart[b.dataset.id]=(cart[b.dataset.id]||0)+1;renderCart();openDrawer()});
     return;
   }
@@ -56,7 +56,7 @@ function applySettings(s){
   t(".storehero h1",s.hero_store_title);t(".storehero p",s.hero_store_sub);
   t(".cathero h1",s.hero_cat_title);t(".cathero p",s.hero_cat_sub);
   t(".prehero h1",s.hero_pre_title);t(".prehero p",s.hero_pre_sub);
-  t(".fcols > div:first-child p",s.footer_about);
+  t(".fcols > div:first-child p",(s.footer_about||"").replace("وليست النسخ الأصلية","ومش تابعة لأي براند مرجعي"));
   if(s.orders_open==="false")C.ordersOpen=false;
   ["instagram","facebook","tiktok"].forEach(k=>{const v=s["social_"+k];if(typeof v==="string")C.social[k]=v});
   renderSocial();
