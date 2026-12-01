@@ -61,7 +61,7 @@ body.cat .card{display:flex;flex-direction:column}
 body.cat .card .ask{margin-top:auto}
 body.cat .card .tag{align-self:flex-start}
 .cp{min-height:4.6em}.cp b{font-weight:600;color:var(--g)}
-.nt{font-size:.75rem;color:#8a6d1f;margin:2px 0}
+.nt{font-size:.75rem;color:#8a6d1f;margin:2px 0} .ph{display:none!important}
 .price small{font-weight:400;font-size:.72rem;color:#7a858c}
 body.cat .card .price{margin:6px 0 0}
 body.cat .card .price{margin-top:auto}
