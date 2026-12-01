@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://eltayp-perfumes.github.io/sitemap.xml
