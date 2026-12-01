@@ -4,6 +4,10 @@ let products=[],cur="ج.م",cart={};
 const KEY="eltayp_cart";
 const OFFER={tiers:[[3,150],[2,50]],freeShip:1500};
 try{cart=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const ev=(n,p)=>{try{window.fbq&&fbq("track",n,p)}catch(e){}};
+const trackAdd=id=>{const p=products.find(x=>x.id===id);if(p)ev("AddToCart",{content_ids:[String(id)],content_type:"product",value:p.price,currency:"EGP"})};
+const seen={};
+function observeViews(){if(!("IntersectionObserver" in window))return;const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const b=en.target.querySelector("[data-id]");const id=b&&b.dataset.id;if(!id||seen[id])return;seen[id]=1;const p=products.find(x=>x.id===id);if(p)ev("ViewContent",{content_name:p.name,content_ids:[String(id)],content_type:"product",value:p.price,currency:"EGP"});io.unobserve(en.target)}),{threshold:.6});document.querySelectorAll("#products .card").forEach(c=>io.observe(c))}
 const esc=t=>{const d=document.createElement("div");d.textContent=t;return d.innerHTML};
 function renderSocial(){
   const n={instagram:"انستجرام",facebook:"فيسبوك",tiktok:"تيك توك"};
@@ -19,11 +23,11 @@ function renderProducts(){
   const ig=(C.social&&C.social.instagram)||"#";
   if(cat||live){
     $("#products").innerHTML=list.map(p=>`<div class="card">${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}">`:`<div class="ph"><span>${"ELTAYP"}</span></div>`}<span class="tag">مستوحى</span><h4>${esc(p.name)}</h4>${p.name_en?`<div class="en">${esc(p.name_en)}</div>`:""}${p.copy?`<p class="cp"><b>نفحات العطر المرجعي:</b> ${esc(p.copy)}</p>`:""}${p.note?`<p class="nt">${esc(p.note)}</p>`:""}<div class="sz">${esc(p.size||"")}</div>${p.price?`<div class="price">${p.price} ${cur} <small>سعر مبدئي</small></div>`:""}${live?`<button type="button" class="add" data-id="${esc(p.id)}">أضف للسلة</button>`:`<a class="ask" href="${esc(ig)}" target="_blank" rel="noopener">اسأل عن التوفر</a>`}</div>`).join("");
-    document.querySelectorAll("#products .add").forEach(b=>b.onclick=()=>{cart[b.dataset.id]=(cart[b.dataset.id]||0)+1;renderCart();openDrawer()});
+    document.querySelectorAll("#products .add").forEach(b=>b.onclick=()=>{cart[b.dataset.id]=(cart[b.dataset.id]||0)+1;trackAdd(b.dataset.id);renderCart();openDrawer()});
     return;
   }
   $("#products").innerHTML=live?list.map(p=>`<div class="card">${p.image?`<img src="${esc(p.image)}" alt="${esc(p.name)}">`:'<div class="ph"></div>'}<h4>${esc(p.name)}</h4>${p.size?`<div>${esc(p.size)}</div>`:""}<div class="price">${p.price} ${cur}</div><button type="button" data-id="${esc(p.id)}">أضف للسلة</button></div>`).join(""):"";
-  document.querySelectorAll("#products button").forEach(b=>b.onclick=()=>{cart[b.dataset.id]=(cart[b.dataset.id]||0)+1;renderCart();openDrawer()});
+  document.querySelectorAll("#products button").forEach(b=>b.onclick=()=>{cart[b.dataset.id]=(cart[b.dataset.id]||0)+1;trackAdd(b.dataset.id);renderCart();openDrawer()});
 }
 const lines=()=>Object.keys(cart).map(id=>{const p=products.find(x=>x.id===id);return p?{id,name:p.name,price:p.price,qty:cart[id]}:null}).filter(Boolean);
 const sub=()=>lines().reduce((s,l)=>s+l.price*l.qty,0);
@@ -78,7 +82,7 @@ async function submit(e){
   try{
     const r=await fetch(C.supabaseUrl+"/rest/v1/web_orders",{method:"POST",headers:{apikey:C.supabaseAnonKey,Authorization:"Bearer "+C.supabaseAnonKey,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({customer_name:d.name.trim(),phone,city:d.city.trim(),address:d.address.trim()||"يتأكد مع العميل",notes:"[طلب مبدئي] "+(disc()?"[خصم العرض: "+disc()+"] ":"")+d.notes.trim(),items:L,total:total()})});
     if(!r.ok)throw new Error(r.status);
-    cart={};renderCart();e.target.reset();show("done");
+    const T=total();cart={};renderCart();e.target.reset();show("done");ev("Purchase",{value:T,currency:"EGP"});
   }catch(x){msg("حصلت مشكلة وطلبك ماوصلش. جرّب تاني بعد شوية.","err")}
   b.disabled=false;
 }
@@ -102,9 +106,9 @@ async function init(){
     }
   }catch(e){}
   cart=Object.fromEntries(Object.entries(cart).filter(([id])=>products.some(p=>p.id===id)));
-  renderProducts();renderCart();
+  renderProducts();renderCart();observeViews();
   $("#openCart").onclick=openDrawer;$("#closeCart").onclick=$("#shade").onclick=$("#closeDone").onclick=closeDrawer;
-  $("#toCheckout").onclick=()=>show("form");$("#back").onclick=()=>show("step1");
+  $("#toCheckout").onclick=()=>{show("form");ev("InitiateCheckout",{value:total(),currency:"EGP",num_items:qty()})};$("#back").onclick=()=>show("step1");
   $("#form").addEventListener("submit",submit);
 }
 init();
