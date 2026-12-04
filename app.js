@@ -80,9 +80,9 @@ async function submit(e){
   if(!C.supabaseUrl||!C.supabaseAnonKey)return msg("الطلب مش متفعّل لسه.","err");
   const b=$("#send");b.disabled=true;msg("بنبعت الطلب...");
   try{
-    const r=await fetch(C.supabaseUrl+"/rest/v1/web_orders",{method:"POST",headers:{apikey:C.supabaseAnonKey,Authorization:"Bearer "+C.supabaseAnonKey,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({customer_name:d.name.trim(),phone,city:d.city.trim(),address:d.address.trim()||"يتأكد مع العميل",notes:"[طلب مبدئي] "+(disc()?"[خصم العرض: "+disc()+"] ":"")+d.notes.trim(),items:L,shipping:ship(),total:total()})});
+    const r=await fetch(C.supabaseUrl+"/rest/v1/rpc/submit_web_order",{method:"POST",headers:{apikey:C.supabaseAnonKey,Authorization:"Bearer "+C.supabaseAnonKey,"Content-Type":"application/json"},body:JSON.stringify({customer_name:d.name.trim(),phone,city:d.city.trim(),address:d.address.trim()||"يتأكد مع العميل",notes:"[طلب مبدئي] "+(disc()?"[خصم العرض: "+disc()+"] ":"")+d.notes.trim(),items:L,shipping:ship(),total:total()})});
     if(!r.ok)throw new Error(r.status);
-    const T=total();cart={};renderCart();e.target.reset();show("done");ev("Lead",{value:T,currency:"EGP"});
+    const o=await r.json(),T=o.total,SH=o.shipping;cart={};renderCart();e.target.reset();{let rc=$("#receipt");if(!rc){rc=document.createElement("div");rc.id="receipt";rc.style.cssText="margin:12px 0;padding:12px;border:1px solid #ddd;border-radius:8px;text-align:right";const dn=$("#done");dn.insertBefore(rc,dn.querySelector("p"))}rc.innerHTML="<strong>رقم طلبك: #"+esc(String(o.id))+"</strong><ul>"+L.map(i=>"<li>"+esc(i.name)+" × "+i.qty+"</li>").join("")+"</ul><div>الشحن: "+SH+" "+cur+"</div><div><strong>الإجمالي: "+T+" "+cur+"</strong></div>"}show("done");ev("Lead",{value:T,currency:"EGP"});
   }catch(x){msg("حصلت مشكلة وطلبك ماوصلش. جرّب تاني بعد شوية.","err")}
   b.disabled=false;
 }
