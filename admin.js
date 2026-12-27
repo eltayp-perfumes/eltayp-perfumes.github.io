@@ -82,7 +82,7 @@ function field(p,n,val,full,type){
   const v=p?p[n]:"";
   if(type==="ta")return `<label class="${full?"full":""}">${val}<textarea name="${n}" rows="2">${esc(v||"")}</textarea></label>`;
   if(n==="category"){const opts=["","رجالي","نسائي","للجنسين"];return `<label>${val}<select name="category">${opts.map(o=>`<option value="${esc(o)}" ${o===(v||"")?"selected":""}>${o||"—"}</option>`).join("")}</select></label>`}
-  return `<label class="${full?"full":""}">${val}<input name="${n}" value="${esc(v==null?"":v)}" ${n==="price"||n==="sort"?'type="number" min="0" step="any"':""}></label>`;
+  return `<label class="${full?"full":""}">${val}<input name="${n}" value="${esc(v==null?"":v)}" ${n==="price"||n==="sort"?'type="number" min="0" step="any"':n==="stock_qty"?'type="number" min="0" step="1"':""}></label>`;
 }
 function renderProducts(){
   $("#plist").innerHTML=products.map(p=>cardHtml(p,false)).join("");
@@ -99,6 +99,7 @@ function cardHtml(p,isNew){
       ${field(p,"price","السعر (ج.م)")}
       ${field(p,"size","الحجم")}
       ${field(p,"sort","ترتيب الظهور")}
+      ${field(p,"stock_qty","الكمية المتاحة (٠ = تحت الطلب)")}
       <label class="chk"><input type="checkbox" name="in_stock" ${!p||p.in_stock!==false?"checked":""}> متاح على الموقع</label>
       ${field(p,"copy","النفحات / الوصف",true,"ta")}
       ${field(p,"note","ملاحظة تظهر تحت الوصف (اختياري)",true,"ta")}
@@ -137,6 +138,7 @@ function readCard(c){
   const g=n=>{const e=c.querySelector(`[name=${n}]`);return e?e.value:""};
   const b={name:g("name").trim(),name_en:g("name_en").trim()||null,category:g("category")||null,size:g("size").trim()||null,
     price:Number(g("price"))||0,sort:Math.max(0,parseInt(g("sort"),10)||100),copy:g("copy").trim()||null,note:g("note").trim()||null,
+    stock_qty:Math.max(0,parseInt(g("stock_qty"),10)||0),
     in_stock:c.querySelector("[name=in_stock]").checked};
   return b;
 }
