@@ -3,12 +3,15 @@
  "products": [
   {
    "id": "sauvage-edp",
-   "name": "سوفاج أو دو برفيوم",
-   "name_en": "Dior Sauvage EDP",
+   "name": "سوفاج أو دو تواليت",
+   "name_en": "Dior Sauvage EDT",
    "size": "100 مل",
    "price": 549,
-   "copy": "برغموت وفلفل ولاڤندر على قاعدة عنبر وفانيليا.",
-   "category": "رجالي"
+   "copy": "ريحة رجالي قوية وحاضرة من أول رشة. برغموت وفلفل ولاڤندر على قاعدة عنبر وفانيليا. مناسبة للشغل والخروج وكل المواسم. عبوة ١٠٠ مل.",
+   "category": "رجالي",
+   "note": "الإصدار المعروض: أو دو تواليت. بيتأكد قبل الطلب.",
+   "image": "https://cnsgturzhcvlybruewqr.supabase.co/storage/v1/object/public/product-images/sauvage-edp-1796221722780.jpg",
+   "stock": 1
   },
   {
    "id": "bleu-de-chanel",
@@ -16,55 +19,11 @@
    "name_en": "Bleu de Chanel",
    "size": "100 مل",
    "price": 549,
-   "copy": "حمضيات وخشب صندل وبخور (حسب الإصدار).",
+   "copy": "ريحة رجالي هادية وشيك ومناسبة لكل يوم. حمضيات وخشب صندل وبخور (حسب الإصدار). للشغل والمناسبات الرسمية. عبوة ١٠٠ مل.",
    "category": "رجالي",
-   "note": "التركيز (EDT/EDP/برفيوم) بيتأكد قبل الطلب."
-  },
-  {
-   "id": "creed-aventus",
-   "name": "كريد أفينتوس",
-   "name_en": "Creed Aventus",
-   "size": "100 مل",
-   "price": 599,
-   "copy": "أناناس وكشمش أسود وبتولا ومسك.",
-   "category": "رجالي"
-  },
-  {
-   "id": "ysl-y-edp",
-   "name": "واي أو دو برفيوم",
-   "name_en": "YSL Y EDP",
-   "size": "100 مل",
-   "price": 499,
-   "copy": "تفاح أخضر وجنزبيل على قاعدة خشبية.",
-   "category": "رجالي"
-  },
-  {
-   "id": "invictus-parfum",
-   "name": "إنفكتوس برفيوم",
-   "name_en": "Rabanne Invictus Parfum",
-   "size": "100 مل",
-   "price": 549,
-   "copy": "نفحات بحرية مع لاڤندر ومسك.",
-   "category": "رجالي"
-  },
-  {
-   "id": "spicebomb",
-   "name": "سبايس بومب",
-   "name_en": "Viktor&Rolf Spicebomb",
-   "size": "100 مل",
-   "price": 549,
-   "copy": "فلفل وقرفة وزعفران على قاعدة تبغ وجلد (حسب الإصدار).",
-   "category": "رجالي",
-   "note": "الإصدار (EDT أو إكستريم) بيتأكد قبل الطلب."
-  },
-  {
-   "id": "212-sexy-men",
-   "name": "٢١٢ سكسي من",
-   "name_en": "Carolina Herrera 212 Sexy Men",
-   "size": "100 مل",
-   "price": 549,
-   "copy": "حمضيات وهيل وفانيليا على قاعدة خشبية.",
-   "category": "رجالي"
+   "note": "التركيز (EDT/EDP/برفيوم) بيتأكد قبل الطلب.",
+   "image": "https://cnsgturzhcvlybruewqr.supabase.co/storage/v1/object/public/product-images/bleu-de-chanel-1796221706848.jpg",
+   "stock": 1
   },
   {
    "id": "baccarat-rouge-540",
@@ -72,19 +31,128 @@
    "name_en": "MFK Baccarat Rouge 540",
    "size": "100 مل",
    "price": 549,
-   "copy": "زعفران وياسمين وعنبر وخشب أرز (حسب الإصدار).",
+   "copy": "ريحة للجنسين ناعمة وفاخرة وليها حضور. زعفران وياسمين وعنبر وخشب أرز (حسب الإصدار). مناسبة للمناسبات وكل المواسم. عبوة ١٠٠ مل.",
    "category": "للجنسين",
-   "note": "التركيز (EDP أو إكستريه) بيتأكد قبل الطلب."
+   "note": "التركيز (EDP أو إكستريه) بيتأكد قبل الطلب.",
+   "image": "https://cnsgturzhcvlybruewqr.supabase.co/storage/v1/object/public/product-images/baccarat-rouge-540-1796221717420.jpg",
+   "stock": 1
+  },
+  {
+   "id": "p-mx50o1qz",
+   "name": "لطافة خمرة",
+   "name_en": "Lattafa Khamrah",
+   "size": "100 مل",
+   "price": 549,
+   "copy": "أول نظرة بتقول كل حاجة. كباية كريستال تقيلة بوجوه مقطّعة، شكلها زي كباية ويسكي، وسائل بلون دهبي دافي، ولابل دهبي. العلبة سودا ودهبي من قطعتين بجوفها مبطّن ومراية دهبية رأسية في الضهر. شكل يتحط على الرف قبل ما يتجرّب. للجنسين، مناسبة للشتا والسهرات والهدايا. عبوة ١٠٠ مل. الوصف مرجعي لشكل العبوة.",
+   "category": "للجنسين",
+   "note": "الإصدار والتغليف المرجعي بيتأكد قبل الطلب.",
+   "image": "https://cnsgturzhcvlybruewqr.supabase.co/storage/v1/object/public/product-images/p-mx50o1qz-1796221728044.jpg",
+   "stock": 1
+  },
+  {
+   "id": "p-mx50oi19",
+   "name": "إيمبوريو أرماني ستورنج ويذ يو إنتنسلي",
+   "name_en": "Emporio Armani Stronger With You Intensely",
+   "size": "100 مل",
+   "price": 549,
+   "copy": "شكل هادي وبسيط وحضور تقيل. مكعب زجاج تقيل بكتاف عريضة، بلون كهرماني برتقالي دافي، وغطا كروي أسود لامع فوق رقبة من حلقات متداخلة، من غير أي زخرفة زيادة. رجالي، مناسبة للشتا والخروجات. عبوة ١٠٠ مل. الوصف مرجعي لشكل العبوة.",
+   "category": "رجالي",
+   "note": "الإصدار والتغليف المرجعي بيتأكد قبل الطلب.",
+   "image": "https://cnsgturzhcvlybruewqr.supabase.co/storage/v1/object/public/product-images/p-mx50oi19-1796221712133.jpg",
+   "stock": 1
+  },
+  {
+   "id": "versace-eros",
+   "name": "فيرزاتشي إيروس",
+   "name_en": "Versace Eros",
+   "size": "100 مل",
+   "price": 549,
+   "category": "رجالي",
+   "stock": 1
+  },
+  {
+   "id": "xerjoff",
+   "name": "زيرجوف",
+   "name_en": "Xerjoff",
+   "size": "100 مل",
+   "price": 549,
+   "note": "الموديل بيتأكد قبل التنفيذ.",
+   "stock": 1
+  },
+  {
+   "id": "assaf-wild-colt",
+   "name": "عساف وايلد كولت",
+   "name_en": "Assaf Wild Colt",
+   "size": "100 مل",
+   "price": 549,
+   "stock": 1
+  },
+  {
+   "id": "creed-aventus",
+   "name": "كريد أفينتوس",
+   "name_en": "Creed Aventus",
+   "size": "100 مل",
+   "price": 599,
+   "copy": "ريحة رجالي بتشد الانتباه وفيها فخامة. أناناس وكشمش أسود وبتولا ومسك. مناسبة للنهار والمقابلات والمناسبات. عبوة ١٠٠ مل.",
+   "category": "رجالي",
+   "stock": 0
+  },
+  {
+   "id": "ysl-y-edp",
+   "name": "واي أو دو برفيوم",
+   "name_en": "YSL Y EDP",
+   "size": "100 مل",
+   "price": 499,
+   "copy": "ريحة رجالي منعشة وعصرية. تفاح أخضر وجنزبيل على قاعدة خشبية. مناسبة للشغل والخروجات اليومية. عبوة ١٠٠ مل.",
+   "category": "رجالي",
+   "image": "https://cnsgturzhcvlybruewqr.supabase.co/storage/v1/object/public/product-images/ysl-y-edp-1796221701541.jpg",
+   "stock": 0
+  },
+  {
+   "id": "invictus-parfum",
+   "name": "إنفكتوس برفيوم",
+   "name_en": "Rabanne Invictus Parfum",
+   "size": "100 مل",
+   "price": 549,
+   "copy": "ريحة رجالي نشيطة وحيوية. نفحات بحرية مع لاڤندر ومسك. مناسبة للصيف والرياضة والخروج. عبوة ١٠٠ مل.",
+   "category": "رجالي",
+   "image": "https://cnsgturzhcvlybruewqr.supabase.co/storage/v1/object/public/product-images/invictus-parfum-1796221696278.jpg",
+   "stock": 0
+  },
+  {
+   "id": "spicebomb",
+   "name": "سبايس بومب",
+   "name_en": "Viktor&Rolf Spicebomb",
+   "size": "100 مل",
+   "price": 549,
+   "copy": "ريحة رجالي دافية ومميزة. فلفل وقرفة وزعفران على قاعدة تبغ وجلد (حسب الإصدار). مناسبة للشتا والسهرات. عبوة ١٠٠ مل.",
+   "category": "رجالي",
+   "note": "الإصدار (EDT أو إكستريم) بيتأكد قبل الطلب.",
+   "image": "https://cnsgturzhcvlybruewqr.supabase.co/storage/v1/object/public/product-images/spicebomb-1796161912155.jpg",
+   "stock": 0
+  },
+  {
+   "id": "212-sexy-men",
+   "name": "٢١٢ سكسي من",
+   "name_en": "Carolina Herrera 212 Sexy Men",
+   "size": "100 مل",
+   "price": 549,
+   "copy": "ريحة رجالي جذابة للسهرات. حمضيات وهيل وفانيليا على قاعدة خشبية. مناسبة للمساء والمناسبات. عبوة ١٠٠ مل.",
+   "category": "رجالي",
+   "image": "https://cnsgturzhcvlybruewqr.supabase.co/storage/v1/object/public/product-images/212-sexy-men-1796221690947.jpg",
+   "stock": 0
   },
   {
    "id": "ysl-libre-edp",
-   "name": "ليبر أو دو برفيوم (كوليكتور إيديشن)",
-   "name_en": "YSL Libre EDP Collector Edition",
+   "name": "ليبر إنتنس",
+   "name_en": "YSL Libre Intense",
    "size": "100 مل",
    "price": 499,
-   "copy": "لاڤندر وزهر البرتقال وفانيليا.",
+   "copy": "ريحة حريمي أنيقة وواثقة. لاڤندر وزهر البرتقال وفانيليا. مناسبة للشغل والخروجات والمناسبات. عبوة ١٠٠ مل.",
    "category": "نسائي",
-   "note": "الإصدار المرجعي: كوليكتور إيديشن. التفاصيل بتتأكد قبل الطلب."
+   "note": "الإصدار المعروض: إنتنس. بيتأكد قبل الطلب.",
+   "image": "https://cnsgturzhcvlybruewqr.supabase.co/storage/v1/object/public/product-images/ysl-libre-edp-1796221733309.jpg",
+   "stock": 0
   },
   {
    "id": "la-vie-est-belle",
@@ -92,9 +160,22 @@
    "name_en": "Lancome La Vie est Belle",
    "size": "100 مل",
    "price": 549,
-   "copy": "برالينيه وفانيليا وزهرة الآيرس (حسب الإصدار).",
+   "copy": "ريحة حريمي حلوة ومبهجة. برالينيه وفانيليا وزهرة الآيرس (حسب الإصدار). مناسبة للنهار والسهرات. عبوة ١٠٠ مل.",
    "category": "نسائي",
-   "note": "التركيز بيتأكد قبل الطلب."
+   "note": "التركيز بيتأكد قبل الطلب.",
+   "stock": 0
+  },
+  {
+   "id": "p-mx50oq1s",
+   "name": "إيمبوريو أرماني ستورنج ويذ يو أبسولوتلي",
+   "name_en": "Emporio Armani Stronger With You Absolutely",
+   "size": "100 مل",
+   "price": 599,
+   "copy": "نسخة السهرة بلمسة غامقة. نفس المكعب الزجاج التقيل بلون دخاني: بنّي غامق من تحت وبيتدرج لبرتقالي كونياك لفوق، والكتابة بيضا، والغطا الكروي معدن رمادي غامق فوق حلقات. رجالي، مناسبة للسهرات والمناسبات. عبوة ١٠٠ مل. الوصف مرجعي لشكل العبوة.",
+   "category": "رجالي",
+   "note": "الإصدار والتغليف المرجعي بيتأكد قبل الطلب.",
+   "image": "https://cnsgturzhcvlybruewqr.supabase.co/storage/v1/object/public/product-images/p-mx50oq1s-1796161922778.jpg",
+   "stock": 0
   }
  ]
 }
