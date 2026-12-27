@@ -59,6 +59,7 @@ function renderCart(){
   document.querySelectorAll(".cur").forEach(e=>e.textContent=cur);
   document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const i=b.dataset.d;if(--cart[i]<=0)delete cart[i];renderCart()});
   document.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{addOne(b.dataset.u);renderCart()});
+  document.querySelectorAll("#products .add").forEach(b=>{const c=capOf(b.dataset.id),q=cart[b.dataset.id]||0;b.disabled=c>0&&q>=c;b.textContent=c>0&&q>=c?"وصلت للكمية المتاحة":"أضف للسلة"});
 }
 const msg=(t,c)=>{const m=$("#msg");m.textContent=t;m.className=c||""};
 function applySettings(s){
