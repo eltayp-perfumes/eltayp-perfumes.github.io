@@ -41,7 +41,7 @@ const addOne=id=>{const c=capOf(id);if(!c||(cart[id]||0)>=c)return false;cart[id
 const clampCart=()=>{Object.keys(cart).forEach(id=>{const c=capOf(id);if(c<=0)delete cart[id];else if(cart[id]>c)cart[id]=c})};
 const disc=()=>{const n=scents();const t=OFFER.tiers.find(x=>n>=x[0]);return t?t[1]:0};
 const net=()=>sub()-disc();
-const ship=()=>{const f=govFee();if(typeof f!=="number")return 0;return net()>=OFFER.freeShip?0:f};
+const ship=()=>{const f=govFee();if(typeof f!=="number")return 0;return sub()>=OFFER.freeShip?0:f};
 const total=()=>net()+ship();
 function renderShip(){
   const f=govFee(),g=$("#gov").value,r=$("#shipRow");
