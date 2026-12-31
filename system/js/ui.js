@@ -206,9 +206,10 @@ const UI = (function () {
       .d-head .m{font-size:12px;color:#6b7a83;line-height:1.9;text-align:left}
       .d-head .m b{color:#22313a;font-size:14px}
       .d-parties{display:flex;gap:14px;margin:14px 0}
-      .d-parties>div{flex:1;border:1px solid #e6e3da;border-radius:8px;padding:8px 10px;font-size:12px}
-      .d-parties>div div{border:0;padding:0;font-size:11px}
-      .d-parties span{display:block;color:#6b7a83;font-size:11px}
+      .d-parties>div{flex:1;border:1px solid #e6e3da;border-radius:8px;padding:10px 12px;font-size:12px;display:grid;gap:2px;min-height:66px;align-content:start}
+      .d-parties>div>*{display:block;text-align:right;margin:0;border:0;padding:0}
+      .d-parties>div div{font-size:11px;color:#22313a}
+      .d-parties span{color:#6b7a83;font-size:11px}
       table{width:100%;border-collapse:collapse;font-size:12px}
       th{background:#e8f1ef;color:#14504a;text-align:right;padding:7px 8px;font-size:11px}
       td{padding:7px 8px;border-bottom:1px solid #f1efe8}

@@ -235,8 +235,10 @@ table.t tfoot td{font-weight:600;background:#faf9f5}
 .doc .d-head .m{text-align:left;font-size:.85rem;color:var(--muted);line-height:1.9}
 .doc .d-head .m b{color:var(--ink);font-size:1rem}
 .doc .d-parties{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;font-size:.9rem}
-.doc .d-parties>div{background:#faf9f5;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-.doc .d-parties span{display:block;color:var(--muted);font-size:.78rem}
+.doc .d-parties>div{background:#faf9f5;border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:2px;align-content:start;min-height:70px}
+.doc .d-parties>div>*{display:block;text-align:right;margin:0}
+.doc .d-parties span{color:var(--muted);font-size:.78rem}
+.list-clean li>.badge{flex:0 0 auto;white-space:nowrap}
 .doc .sum{margin-top:14px;display:grid;gap:6px;width:min(280px,100%);margin-inline-start:auto;font-size:.92rem}
 .doc .sum .r{display:flex;justify-content:space-between}
 .doc .sum .r.total{font-size:1.05rem;font-weight:700;border-top:1px solid var(--line-strong);padding-top:8px;color:var(--g)}
