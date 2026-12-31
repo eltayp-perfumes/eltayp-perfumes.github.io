@@ -121,9 +121,9 @@ Screens.settings = (function () {
     const lowList = low.filter(p => Number(p.reorder_level) > 0 && Number(p.stock_qty) <= Number(p.reorder_level));
     body.innerHTML = `<div class="grid g2">
       <div class="card">
-        <div class="card-head"><h3>تنبيهات المخزون</h3></div>
-        <label class="inline-check"><input type="checkbox" id="aLow" ${s.low_stock_alert ? 'checked' : ''}> فعّل تنبيه «قارب على الخلاص»</label>
-        <p class="small muted" style="margin-top:8px">التنبيه بيظهر في الجرس فوق وفي لوحة التحكم لما مخزون منتج يوصل لحد الطلب اللي محدد له.</p>
+        <div class="card-head"><h3>التنبيهات</h3></div>
+        <label class="inline-check"><input type="checkbox" id="aLow" ${s.low_stock_alert ? 'checked' : ''}> فعّل التنبيهات (صنف قرب يخلص + فلوس عند العملاء)</label>
+        <p class="small muted" style="margin-top:8px">لما التبديل ده يشتغل، بيظهر إشعار في الجرس فوق لكل صنف وصل لحد الطلب، ولكل عميل عليه فلوس متأخرة.</p>
         <div class="f2" style="margin-top:12px">
           <label class="inline-check"><input type="checkbox" id="aMail" ${s.email_alerts ? 'checked' : ''} disabled> إرسال تنبيهات بالإيميل</label>
           <label>إيميل التنبيهات<input id="aEmail" value="${esc(s.alert_email || '')}" dir="ltr" disabled></label>

@@ -4,7 +4,9 @@ Screens.reports = (function () {
   const { esc, money, num, date, toast } = UI;
 
   const TABS = [
-    ['pl', 'قائمة الدخل'],
+    ['pl', 'أرباح وخسائر'],
+    ['daily', 'مبيعات يومية'],
+    ['cashrecon', 'تحقيقات نقدية'],
     ['balance', 'الميزانية العمومية'],
     ['cash', 'التدفق النقدي'],
     ['trial', 'ميزان المراجعة'],
@@ -44,6 +46,8 @@ Screens.reports = (function () {
     const body = view.querySelector('#rbody');
     try {
       if (st.tab === 'pl') return await pl(body);
+      if (st.tab === 'daily') return await daily(body);
+      if (st.tab === 'cashrecon') return await cashrecon(body);
       if (st.tab === 'balance') return await balance(body);
       if (st.tab === 'cash') return await cash(body);
       if (st.tab === 'trial') return await trial(body);
@@ -84,6 +88,56 @@ Screens.reports = (function () {
           <tr style="background:#faf9f5"><td><b>صافي الربح</b></td><td class="money"><b style="color:${Number(d.net) >= 0 ? '#1f6b62' : '#b3261e'}">${money(d.net)}</b></td></tr>
         </tbody></table>
       </div>`;
+  }
+
+
+  async function daily(body) {
+    const rows = await API.rpc('acc_report_daily', { p_from: st.from, p_to: st.to });
+    const t = rows.reduce((a, r) => ({ invoices: a.invoices + Number(r.invoices), qty: a.qty + Number(r.qty), sales: a.sales + Number(r.sales), cost: a.cost + Number(r.cost), profit: a.profit + Number(r.profit), collected: a.collected + Number(r.collected) }), { invoices: 0, qty: 0, sales: 0, cost: 0, profit: 0, collected: 0 });
+    lastPrint = 'تقرير المبيعات اليومية';
+    body.innerHTML = `
+      <div class="grid g4" style="margin-bottom:14px">
+        <div class="card kpi"><span class="label">عدد الفواتير</span><span class="value num">${num(t.invoices)}</span></div>
+        <div class="card kpi"><span class="label">إجمالي المبيعات</span><span class="value num">${money(t.sales)}</span></div>
+        <div class="card kpi"><span class="label">إجمالي الربح</span><span class="value num">${money(t.profit)}</span></div>
+        <div class="card kpi info"><span class="label">المحصّل نقداً</span><span class="value num">${money(t.collected)}</span></div>
+      </div>
+      <div class="table-wrap"><table class="t"><thead><tr><th>اليوم</th><th>فواتير</th><th>قطع</th><th>المبيعات</th><th>التكلفة</th><th>الربح</th><th>محصّل</th></tr></thead>
+      <tbody>${rows.filter(r => Number(r.invoices) || Number(r.collected)).map(r => `<tr>
+        <td class="num">${date(r.sale_date)}</td><td class="num">${num(r.invoices)}</td><td class="num">${num(r.qty)}</td>
+        <td class="money">${money(r.sales)}</td><td class="money">${money(r.cost)}</td>
+        <td class="money"><b>${money(r.profit)}</b></td><td class="money">${money(r.collected)}</td></tr>`).join('') || UI.emptyRow(7, 'مفيش حركة في الفترة')}
+      </tbody><tfoot><tr><td>الإجمالي</td><td class="num">${num(t.invoices)}</td><td class="num">${num(t.qty)}</td>
+        <td class="money">${money(t.sales)}</td><td class="money">${money(t.cost)}</td><td class="money">${money(t.profit)}</td><td class="money">${money(t.collected)}</td></tr></tfoot></table></div>`;
+  }
+
+  async function cashrecon(body) {
+    const d = await API.rpc('acc_report_cash_recon', { p_from: st.from, p_to: st.to });
+    lastPrint = 'تحقيقات نقدية';
+    const days = (d.days || []).filter(x => Number(x.cash_in) || Number(x.cash_out));
+    let run = Number(d.opening);
+    body.innerHTML = `
+      <div class="grid g4" style="margin-bottom:14px">
+        <div class="card kpi"><span class="label">رصيد أول الفترة</span><span class="value num">${money(d.opening)}</span></div>
+        <div class="card kpi"><span class="label">داخل</span><span class="value num">${money(d.cash_in)}</span></div>
+        <div class="card kpi warn"><span class="label">خارج</span><span class="value num">${money(d.cash_out)}</span></div>
+        <div class="card kpi"><span class="label">المفروض في الخزنة</span><span class="value num">${money(d.expected)}</span></div>
+      </div>
+      <div class="grid g2" style="margin-bottom:14px">
+        <div class="card"><div class="card-head"><h3>تحصيلات الكاش عند الاستلام</h3></div>
+          <div class="row between"><span class="small">اتحصّل في الفترة</span><b class="num">${money(d.collected_cod)}</b></div>
+          <div class="row between"><span class="small">لسه عند الكورير</span><b class="num">${money(d.due_cod)}</b></div>
+          <p class="small muted" style="margin-top:8px">قارن الرقمين: اللي اتحصّل فعلاً مقابل اللي لسه مع الكورير.</p></div>
+        <div class="card"><div class="card-head"><h3>مستحقات على العملاء (آجل)</h3></div>
+          <div class="row between"><span class="small">فواتير آجلة غير محصّلة</span><b class="num">${money(d.due_customers)}</b></div>
+          <p class="small muted" style="margin-top:8px">المصروفات في الفترة: ${money(d.expenses)}</p></div>
+      </div>
+      <div class="table-wrap"><table class="t"><thead><tr><th>اليوم</th><th>رصيد أول اليوم</th><th>داخل</th><th>خارج</th><th>رصيد آخر اليوم</th></tr></thead>
+      <tbody>${days.map(x => { const open = run; run = run + Number(x.cash_in) - Number(x.cash_out);
+        return `<tr><td class="num">${date(x.d)}</td><td class="money">${money(open)}</td>
+          <td class="money">${money(x.cash_in)}</td><td class="money">${money(x.cash_out)}</td>
+          <td class="money"><b>${money(run)}</b></td></tr>`; }).join('') || UI.emptyRow(5, 'مفيش حركة نقدية')}
+      </tbody><tfoot><tr><td colspan="2">الإجمالي</td><td class="money">${money(d.cash_in)}</td><td class="money">${money(d.cash_out)}</td><td class="money">${money(d.expected)}</td></tr></tfoot></table></div>`;
   }
 
   async function balance(body) {

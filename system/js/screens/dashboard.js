@@ -1,4 +1,4 @@
-// Dashboard
+// Dashboard — five-card shape: sales, profit, stock, expenses, receivables
 window.Screens = window.Screens || {};
 Screens.dashboard = (function () {
   const { esc, money, num, date, badgeStatus, kindLabel } = UI;
@@ -14,14 +14,14 @@ Screens.dashboard = (function () {
 
   async function render(view, rest, ctx) {
     const d = await API.rpc('acc_dashboard');
-    const s = ctx.state.settings || {};
-    const cur = UI.currency();
+    const rec = await API.rpc('acc_receivables').catch(() => ({ customers: [], couriers: [], overdue: [] }));
     const series = (d.series || []).map(p => ({ label: date(p.d).slice(0, 5), value: Number(p.sales || 0) }));
     const profits = (d.series || []).map(p => ({ label: date(p.d).slice(0, 5), value: Number(p.profit || 0) }));
     const low = await API.select('acc_products', {
-      select: 'id,name,stock_qty,reorder_level,unit', active: 'eq.true', order: 'stock_qty.asc', limit: 6
+      select: 'id,name,stock_qty,reorder_level,unit', active: 'eq.true', order: 'stock_qty.asc', limit: 8
     }).catch(() => []);
     const lowFiltered = low.filter(p => Number(p.reorder_level) > 0 && Number(p.stock_qty) <= Number(p.reorder_level));
+    const custDue = Number(d.receivable_customers), courDue = Number(d.receivable_couriers);
 
     view.innerHTML = `
       <div class="row between" style="margin-bottom:14px">
@@ -38,39 +38,49 @@ Screens.dashboard = (function () {
         ${kpi('مبيعات الشهر', money(d.month_sales), 'من أول الشهر', 'info', 'M4 20h16v2H2V2h2v18Zm3-3V9h3v8H7Zm5 0V5h3v12h-3Zm5 0v-6h3v6h-3Z')}
         ${kpi('أرباح الشهر', money(d.month_profit), 'بعد تكلفة البضاعة', '', 'M12 2 2 7l10 5 10-5-10-5Zm0 13L2 10v7l10 5 10-5v-7l-10 5Z')}
         ${kpi('النقدية', money(d.cash), 'خزنة + تحصيلات − مصروفات', '', 'M2 6h20v12H2V6Zm10 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z')}
-        ${kpi('مستحق على العملاء', money(d.receivable_customers), 'فواتير آجلة وغير محصلة', Number(d.receivable_customers) > 0 ? 'warn' : '', 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-1.2c-1.3-.2-2.2-1-2.3-2.2h2c.1.5.6.8 1.3.8.7 0 1.1-.3 1.1-.7 0-.5-.4-.6-1.5-.9-1.5-.3-2.7-.8-2.7-2.3 0-1.2.9-2 2.1-2.2V6h2v1.3c1.2.2 2 1 2.1 2.1h-2c-.1-.4-.5-.7-1.1-.7-.6 0-1 .3-1 .7 0 .4.4.5 1.5.8 1.6.3 2.7.8 2.7 2.4 0 1.2-.9 2-2.2 2.3V17Z')}
-        ${kpi('مستحق عند الكورير', money(d.receivable_couriers), 'كاش عند الاستلام لم يُحصّل', Number(d.receivable_couriers) > 0 ? 'warn' : '', 'M3 5h11v9H3V5Zm12 3h4l3 4v2h-2a2.5 2.5 0 0 1-5 0h-3V8h3Z')}
-        ${kpi('مستحق للموردين', money(d.payable_suppliers), 'فواتير شراء غير مسددة', Number(d.payable_suppliers) > 0 ? 'bad' : '', 'M4 4h16v16H4V4Zm2 4v2h12V8H6Zm0 4v2h12v-2H6Zm0 4v2h8v-2H6Z')}
-        ${kpi('قيمة المخزون', money(d.stock_value), num(d.products_count) + ' منتج · ' + num(d.low_stock_count) + ' تحت حد الطلب', 'info', 'M12 2 3 6.5v11L12 22l9-4.5v-11L12 2Z')}
       </div>
 
       <div class="grid g2" style="margin-bottom:14px">
         <div class="card">
-          <div class="card-head"><div><h3>المبيعات آخر ٣٠ يوم</h3><span class="sub">إجمالي الفواتير اليومية</span></div>
+          <div class="card-head"><div><h3>المبيعات</h3><span class="sub">آخر ٣٠ يوم</span></div>
             <b class="num">${money(series.reduce((a, b) => a + b.value, 0))}</b></div>
-          ${UI.areaChart(series, { height: 190 })}
+          ${UI.barsChart(series, { height: 180 })}
         </div>
         <div class="card">
-          <div class="card-head"><div><h3>الربح آخر ٣٠ يوم</h3><span class="sub">الربح بعد تكلفة البضاعة</span></div>
+          <div class="card-head"><div><h3>الأرباح</h3><span class="sub">آخر ٣٠ يوم — بعد تكلفة البضاعة</span></div>
             <b class="num">${money(profits.reduce((a, b) => a + b.value, 0))}</b></div>
-          ${UI.areaChart(profits, { height: 190 })}
+          ${UI.areaChart(profits, { height: 180 })}
         </div>
       </div>
 
       <div class="grid g3" style="margin-bottom:14px">
         <div class="card">
-          <div class="card-head"><h3>المصروفات (الشهر)</h3><b class="num small">${money(d.month_expenses)}</b></div>
-          ${UI.hbars((d.expenses_by_category || []).map(x => ({ label: x.category, value: Number(x.amount), text: money(x.amount) })), {})}
+          <div class="card-head"><div><h3>المخزون</h3><span class="sub">القيمة بالتكلفة</span></div>
+            <b class="num">${money(d.stock_value)}</b></div>
+          ${UI.barsChart((d.stock_by_type || []).map(x => ({ label: x.name, value: Number(x.value) })), { height: 150 })}
+          <ul class="list-clean" style="margin-top:8px">${(d.stock_by_type || []).map(x =>
+            `<li><span>${esc(x.name)}</span><b class="num">${money(x.value)}</b></li>`).join('')}</ul>
         </div>
         <div class="card">
-          <div class="card-head"><h3>المخزون حسب النوع</h3><span class="sub">بالتكلفة</span></div>
-          ${UI.hbars((d.stock_by_type || []).map(x => ({ label: x.name + ' · ' + num(x.qty) + ' قطعة', value: Number(x.value), text: money(x.value) })), {})}
+          <div class="card-head"><div><h3>المصروفات</h3><span class="sub">الشهر الحالي</span></div>
+            <b class="num">${money(d.month_expenses)}</b></div>
+          ${UI.barsChart((d.expenses_by_category || []).slice(0, 6).map(x => ({ label: x.category, value: Number(x.amount) })), { height: 150 })}
+          <ul class="list-clean" style="margin-top:8px">${(d.expenses_by_category || []).slice(0, 4).map(x =>
+            `<li><span>${esc(x.category)}</span><b class="num">${money(x.amount)}</b></li>`).join('') || '<li class="muted small">مفيش مصروفات الشهر ده</li>'}</ul>
         </div>
         <div class="card">
-          <div class="card-head"><h3>الأكثر مبيعاً (الشهر)</h3></div>
-          ${(d.top_products || []).length ? `<ul class="list-clean">${d.top_products.map(p =>
-            `<li><span>${esc(p.name)}</span><b class="num">${num(p.qty)} · ${money(p.amount)}</b></li>`).join('')}</ul>`
-            : `<div class="empty">لسه مفيش مبيعات الشهر ده</div>`}
+          <div class="card-head"><div><h3>ليك عند العملاء</h3><span class="sub">مستحقات خارجية</span></div>
+            <b class="num">${money(custDue + courDue)}</b></div>
+          <div class="grid" style="gap:8px">
+            <div class="row between"><span class="small">على العملاء (آجل)</span><b class="num">${money(custDue)}</b></div>
+            <div class="row between"><span class="small">عند الكورير (كاش عند الاستلام)</span><b class="num">${money(courDue)}</b></div>
+          </div>
+          <ul class="list-clean" style="margin-top:10px">
+            ${(rec.customers || []).slice(0, 3).map(c => `<li><span>${esc(c.name)}</span><b class="num">${money(c.balance)}</b></li>`).join('')}
+            ${(rec.couriers || []).slice(0, 2).map(c => `<li><span>${esc(c.name)} <span class="small muted">كورير</span></span><b class="num">${money(c.expected)}</b></li>`).join('')}
+            ${(!(rec.customers || []).length && !(rec.couriers || []).length) ? '<li class="muted small">مفيش مستحقات — كل حاجة محصّلة</li>' : ''}
+          </ul>
+          <a class="small" href="#reports">تقرير المستحقات →</a>
         </div>
       </div>
 
@@ -78,7 +88,7 @@ Screens.dashboard = (function () {
         <div class="card">
           <div class="card-head"><h3>آخر الفواتير</h3><a class="small" href="#invoices">كل الفواتير</a></div>
           <div class="table-wrap" style="border:0">
-            <table class="t"><thead><tr><th>الفاتورة</th><th>النوع</th><th>العميل</th><th>الإجمالي</th><th>الحالة</th></tr></thead>
+            <table class="t"><thead><tr><th>الفاتورة</th><th>النوع</th><th>الطرف</th><th>الإجمالي</th><th>الحالة</th></tr></thead>
             <tbody>${(d.recent || []).map(i => `<tr>
               <td><a href="#invoice/${i.id}">${esc(i.number)}</a><div class="small muted">${date(i.invoice_date)}</div></td>
               <td>${kindLabel(i.kind)}</td>
@@ -89,12 +99,11 @@ Screens.dashboard = (function () {
           </div>
         </div>
         <div class="card">
-          <div class="card-head"><h3>تنبيهات المخزون</h3><a class="small" href="#products">المخزون</a></div>
+          <div class="card-head"><h3>إشعارات المخزون</h3><a class="small" href="#products">المخزون</a></div>
           ${lowFiltered.length ? `<ul class="list-clean">${lowFiltered.map(p => `<li>
               <span>${esc(p.name)}</span>
               <span class="badge ${Number(p.stock_qty) <= 0 ? 'bad' : 'warn'}">${num(p.stock_qty)} ${esc(p.unit)} · حد ${num(p.reorder_level)}</span>
             </li>`).join('')}</ul>` : `<div class="empty">كل المنتجات فوق حد الطلب 👍</div>`}
-          <p class="small muted" style="margin-top:10px">التنبيهات دي بتظهر كمان في جرس فوق، وبتبني على حد الطلب اللي بتحدده لكل منتج.</p>
         </div>
       </div>`;
 

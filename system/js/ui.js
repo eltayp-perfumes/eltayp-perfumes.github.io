@@ -163,6 +163,25 @@ const UI = (function () {
     }).join('');
   }
 
+  function barsChart(points, opts) {
+    opts = opts || {};
+    const w = 640, h = opts.height || 170, pad = { t: 10, r: 8, b: 22, l: 8 };
+    const pts = opts.rtl === false ? points.slice() : points.slice().reverse();
+    const max = Math.max(1, ...pts.map(p => Number(p.value) || 0));
+    const iw = w - pad.l - pad.r, ih = h - pad.t - pad.b;
+    const bw = iw / Math.max(1, pts.length);
+    const step = Math.ceil(pts.length / 7);
+    return `<svg class="chart" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img">
+      <line class="axis" x1="${pad.l}" y1="${pad.t + ih}" x2="${w - pad.r}" y2="${pad.t + ih}"/>
+      ${pts.map((p, i) => {
+        const v = Number(p.value) || 0, bh = Math.max(0, (ih * v) / max);
+        return `<rect class="bar" x="${(pad.l + i * bw + bw * 0.18).toFixed(1)}" y="${(pad.t + ih - bh).toFixed(1)}"
+          width="${(bw * 0.64).toFixed(1)}" height="${bh.toFixed(1)}"><title>${esc(p.label)}: ${num(v)}</title></rect>`;
+      }).join('')}
+      ${pts.map((p, i) => (i % step === 0 ? `<text class="axis-label" x="${(pad.l + i * bw + bw / 2).toFixed(1)}" y="${h - 6}" text-anchor="middle">${esc(p.label)}</text>` : '')).join('')}
+    </svg>`;
+  }
+
   // ---------- printing ----------
   function printHTML(html) {
     const f = document.createElement('iframe');
@@ -205,6 +224,6 @@ const UI = (function () {
   return {
     $, $$, esc, num, money, qty, date, today, monthStart, daysAgo, setCurrency, currency,
     toast, modal, confirmBox, badgeStatus, kindLabel, methodLabel, emptyRow,
-    areaChart, hbars, printHTML, printStyles
+    areaChart, barsChart, hbars, printHTML, printStyles
   };
 })();
