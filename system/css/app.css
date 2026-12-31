@@ -228,3 +228,18 @@ table.t tfoot td{font-weight:600;background:#faf9f5}
   .doc-parties{grid-template-columns:1fr}
   .kpi .value{font-size:1.3rem}
 }
+
+/* invoice document (shared by screen + print markup) */
+.doc .d-head{display:flex;justify-content:space-between;gap:20px;border-bottom:2px solid var(--g);padding-bottom:14px;margin-bottom:16px}
+.doc .d-head h1{font-size:1.15rem;color:var(--g)}
+.doc .d-head .m{text-align:left;font-size:.85rem;color:var(--muted);line-height:1.9}
+.doc .d-head .m b{color:var(--ink);font-size:1rem}
+.doc .d-parties{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;font-size:.9rem}
+.doc .d-parties>div{background:#faf9f5;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.doc .d-parties span{display:block;color:var(--muted);font-size:.78rem}
+.doc .sum{margin-top:14px;display:grid;gap:6px;width:min(280px,100%);margin-inline-start:auto;font-size:.92rem}
+.doc .sum .r{display:flex;justify-content:space-between}
+.doc .sum .r.total{font-size:1.05rem;font-weight:700;border-top:1px solid var(--line-strong);padding-top:8px;color:var(--g)}
+.doc .foot{margin-top:20px;border-top:1px dashed var(--line-strong);padding-top:10px;font-size:.8rem;color:var(--muted);text-align:center}
+.doc table th{background:var(--g-soft);color:var(--g)}
+.doc .stamp{display:inline-block;border:2px solid var(--red);color:var(--red);border-radius:8px;padding:2px 12px;transform:rotate(-6deg);font-weight:700}
