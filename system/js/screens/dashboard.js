@@ -100,8 +100,8 @@ Screens.dashboard = (function () {
         <div class="card">
           <div class="card-head"><h3>إشعارات المخزون</h3><a class="small" href="#products">المخزون</a></div>
           ${lowFiltered.length ? `<ul class="list-clean">${lowFiltered.map(p => `<li>
-              <span>${esc(p.name)}</span>
-              <span class="badge ${Number(p.stock_qty) <= 0 ? 'bad' : 'warn'}">${num(p.stock_qty)} ${esc(p.unit)} · حد ${num(p.reorder_level)}</span>
+              <span>${esc(p.name)}<div class="small muted">حد الطلب ${num(p.reorder_level)} ${esc(p.unit)}</div></span>
+              <span class="badge ${Number(p.stock_qty) <= 0 ? 'bad' : 'warn'}" style="white-space:nowrap">باقي ${num(p.stock_qty)}</span>
             </li>`).join('')}</ul>` : `<div class="empty">كل المنتجات فوق حد الطلب 👍</div>`}
         </div>
       </div>`;

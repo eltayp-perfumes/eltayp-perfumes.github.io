@@ -206,6 +206,10 @@ Screens.products = (function () {
           <div class="card-head"><div><h3>${esc(t.name)}</h3><span class="sub">كود ${esc(t.code)} · وحدة ${esc(t.unit)} · ترقيم ${esc(t.numbering_prefix || '—')}</span></div>
             <button class="btn small" data-et="${t.id}">تعديل</button></div>
           <div class="pill-row">${(t.attributes || []).map(a => `<span class="badge info">${esc(a.label)}${a.kind === 'select' ? ' · ' + (a.options || []).join('/') : ''}</span>`).join('') || '<span class="muted small">مفيش خصائص</span>'}</div>
+          <div class="row between small muted" style="margin-top:10px">
+            <span>${cache.products.filter(p => p.type_id === t.id).length} منتج في النوع ده</span>
+            <span>${t.active ? 'نشط' : 'متوقف'}</span>
+          </div>
         </div>`).join('')}
       </div>`;
     body.querySelectorAll('[data-et]').forEach(b => b.onclick = () => typeForm(cache.types.find(t => t.id === b.dataset.et), ctx, body));
