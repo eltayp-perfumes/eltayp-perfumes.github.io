@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>نظام الطيب — مبيعات ومحاسبة</title>
+<link rel="icon" href="../logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css?v=1">
+</head>
+<body>
+
+<div id="boot" class="boot">
+  <div class="spin"></div>
+  <p>جاري التحميل…</p>
+</div>
+
+<div id="login" class="login" hidden>
+  <div class="login-card">
+    <div class="login-brand">
+      <img src="../logo.png" alt="ELTAYP">
+      <div>
+        <h1>نظام الطيب</h1>
+        <p>مبيعات · مخزون · محاسبة</p>
+      </div>
+    </div>
+    <form id="loginform" autocomplete="on">
+      <label>الإيميل
+        <input name="email" type="email" dir="ltr" autocomplete="username" required placeholder="name@example.com">
+      </label>
+      <label>كلمة السر
+        <input name="password" type="password" dir="ltr" autocomplete="current-password" required>
+      </label>
+      <button class="btn primary block" type="submit" id="loginbtn">دخول</button>
+      <p class="hint" id="loginerr"></p>
+    </form>
+    <p class="login-foot">نفس بيانات دخول لوحة إدارة المتجر.</p>
+  </div>
+</div>
+
+<div id="app" class="app" hidden>
+  <aside class="side" id="side">
+    <div class="side-head">
+      <img src="../logo.png" alt="">
+      <div>
+        <strong id="companyName">الطيب</strong>
+        <span>مبيعات ومحاسبة</span>
+      </div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">
+      <div id="whoami" class="who"></div>
+      <button class="btn ghost small" id="logoutBtn">خروج</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="iconbtn only-mobile" id="menuBtn" aria-label="القائمة">☰</button>
+      <h2 id="pageTitle">لوحة التحكم</h2>
+      <div class="topbar-actions">
+        <button class="iconbtn" id="alertBtn" title="التنبيهات" aria-label="التنبيهات">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm7-6V11a7 7 0 0 0-5.5-6.84V3a1.5 1.5 0 0 0-3 0v1.16A7 7 0 0 0 5 11v5l-1.6 1.6A1 1 0 0 0 4.1 19h15.8a1 1 0 0 0 .7-1.4Z"/></svg>
+          <span class="dot" id="alertDot" hidden></span>
+        </button>
+      </div>
+    </header>
+    <div id="demoBar" class="demo-bar" hidden>بيانات تجريبية للعرض والاختبار — مفيش أي بيانات عملاء حقيقية هنا.</div>
+    <main id="view" class="view"></main>
+  </div>
+</div>
+
+<div id="drawerShade" class="drawer-shade" hidden></div>
+<div id="toasts" class="toasts"></div>
+<div id="modalHost"></div>
+
+<script src="js/config.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/screens/dashboard.js"></script>
+<script src="js/screens/sell.js"></script>
+<script src="js/screens/invoices.js"></script>
+<script src="js/screens/purchases.js"></script>
+<script src="js/screens/products.js"></script>
+<script src="js/screens/partners.js"></script>
+<script src="js/screens/couriers.js"></script>
+<script src="js/screens/expenses.js"></script>
+<script src="js/screens/reports.js"></script>
+<script src="js/screens/settings.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
