@@ -187,13 +187,15 @@ const UI = (function () {
       .d-head .m{font-size:12px;color:#6b7a83;line-height:1.9;text-align:left}
       .d-head .m b{color:#22313a;font-size:14px}
       .d-parties{display:flex;gap:14px;margin:14px 0}
-      .d-parties div{flex:1;border:1px solid #e6e3da;border-radius:8px;padding:8px 10px;font-size:12px}
+      .d-parties>div{flex:1;border:1px solid #e6e3da;border-radius:8px;padding:8px 10px;font-size:12px}
+      .d-parties>div div{border:0;padding:0;font-size:11px}
       .d-parties span{display:block;color:#6b7a83;font-size:11px}
       table{width:100%;border-collapse:collapse;font-size:12px}
       th{background:#e8f1ef;color:#14504a;text-align:right;padding:7px 8px;font-size:11px}
       td{padding:7px 8px;border-bottom:1px solid #f1efe8}
-      .sum{margin-top:12px;margin-right:auto;width:280px;font-size:12px}
-      .sum .r{display:flex;justify-content:space-between;padding:3px 0}
+      .sum{margin-top:12px;margin-inline-start:auto;width:300px;font-size:12px}
+      .sum .r{display:flex;justify-content:space-between;gap:12px;padding:3px 0;white-space:nowrap}
+      body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
       .sum .r.total{border-top:1px solid #d6d2c6;margin-top:6px;padding-top:6px;font-size:14px;font-weight:700;color:#1f6b62}
       .foot{margin-top:18px;border-top:1px dashed #d6d2c6;padding-top:8px;font-size:11px;color:#6b7a83;text-align:center}
       .stamp{border:2px solid #b3261e;color:#b3261e;padding:2px 12px;border-radius:6px;font-weight:700;display:inline-block;transform:rotate(-5deg)}
