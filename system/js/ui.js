@@ -126,7 +126,7 @@ const UI = (function () {
   // ---------- charts ----------
   function areaChart(points, opts) {
     opts = opts || {};
-    const w = 640, h = opts.height || 180, pad = { t: 12, r: 8, b: 22, l: 8 };
+    const w = opts.vb || 640, h = opts.height || 180, pad = { t: 12, r: 8, b: 22, l: 8 };
     const vals = points.map(p => Number(p.value) || 0);
     const max = Math.max(1, ...vals);
     const min = Math.min(0, ...vals);
@@ -165,7 +165,7 @@ const UI = (function () {
 
   function barsChart(points, opts) {
     opts = opts || {};
-    const w = 640, h = opts.height || 170, pad = { t: 10, r: 8, b: 22, l: 8 };
+    const w = opts.vb || 640, h = opts.height || 170, pad = { t: 10, r: 8, b: 22, l: 8 };
     const pts = opts.rtl === false ? points.slice() : points.slice().reverse();
     const max = Math.max(1, ...pts.map(p => Number(p.value) || 0));
     const iw = w - pad.l - pad.r, ih = h - pad.t - pad.b;

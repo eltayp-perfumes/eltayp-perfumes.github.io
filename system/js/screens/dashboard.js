@@ -44,12 +44,12 @@ Screens.dashboard = (function () {
         <div class="card">
           <div class="card-head"><div><h3>المبيعات</h3><span class="sub">آخر ٣٠ يوم</span></div>
             <b class="num">${money(series.reduce((a, b) => a + b.value, 0))}</b></div>
-          ${UI.barsChart(series, { height: 180 })}
+          ${UI.barsChart(series, { height: 180, vb: 560 })}
         </div>
         <div class="card">
           <div class="card-head"><div><h3>الأرباح</h3><span class="sub">آخر ٣٠ يوم — بعد تكلفة البضاعة</span></div>
             <b class="num">${money(profits.reduce((a, b) => a + b.value, 0))}</b></div>
-          ${UI.areaChart(profits, { height: 180 })}
+          ${UI.areaChart(profits, { height: 180, vb: 560 })}
         </div>
       </div>
 
@@ -57,16 +57,15 @@ Screens.dashboard = (function () {
         <div class="card">
           <div class="card-head"><div><h3>المخزون</h3><span class="sub">القيمة بالتكلفة</span></div>
             <b class="num">${money(d.stock_value)}</b></div>
-          ${UI.barsChart((d.stock_by_type || []).map(x => ({ label: x.name, value: Number(x.value) })), { height: 150 })}
+          ${UI.barsChart((d.stock_by_type || []).map(x => ({ label: x.name, value: Number(x.value) })), { height: 150, vb: 340 })}
           <ul class="list-clean" style="margin-top:8px">${(d.stock_by_type || []).map(x =>
             `<li><span>${esc(x.name)}</span><b class="num">${money(x.value)}</b></li>`).join('')}</ul>
         </div>
         <div class="card">
           <div class="card-head"><div><h3>المصروفات</h3><span class="sub">الشهر الحالي</span></div>
             <b class="num">${money(d.month_expenses)}</b></div>
-          ${UI.barsChart((d.expenses_by_category || []).slice(0, 6).map(x => ({ label: x.category, value: Number(x.amount) })), { height: 150 })}
-          <ul class="list-clean" style="margin-top:8px">${(d.expenses_by_category || []).slice(0, 4).map(x =>
-            `<li><span>${esc(x.category)}</span><b class="num">${money(x.amount)}</b></li>`).join('') || '<li class="muted small">مفيش مصروفات الشهر ده</li>'}</ul>
+          ${UI.hbars((d.expenses_by_category || []).slice(0, 5).map(x => ({ label: x.category, value: Number(x.amount), text: money(x.amount) })))}
+          ${!(d.expenses_by_category || []).length ? '<div class="empty">مفيش مصروفات الشهر ده</div>' : ''}
         </div>
         <div class="card">
           <div class="card-head"><div><h3>ليك عند العملاء</h3><span class="sub">مستحقات خارجية</span></div>
