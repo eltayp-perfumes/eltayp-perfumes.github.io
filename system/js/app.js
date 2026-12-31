@@ -178,10 +178,10 @@ const APP = (function () {
     $('#side').classList.remove('open');
     $('#drawerShade').hidden = true;
     const nav = NAV.find(n => n.key === key) || NAV[0];
-    $('#pageTitle').textContent = nav.title;
+    $('#pageTitle').textContent = key === 'invoice' ? 'فاتورة' : key === 'courier' ? 'كشف كورير' : nav.title;
     const view = $('#view');
     view.innerHTML = `<div class="empty">جاري التحميل…</div>`;
-    const screen = Screens[key];
+    const screen = Screens[key] || (key === 'invoice' ? Screens.invoices : key === 'courier' ? Screens.couriers : null);
     if (!screen) { view.innerHTML = `<div class="empty">الصفحة غير موجودة</div>`; return; }
     if (nav.perm && !can(nav.perm)) {
       view.innerHTML = `<div class="empty">مالكش صلاحية الوصول للصفحة دي</div>`;
